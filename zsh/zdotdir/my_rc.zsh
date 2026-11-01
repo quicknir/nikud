@@ -95,6 +95,16 @@ widget-and-bind -M vicmd "^E" edit-command-line
 # Support for GUI clipboard
 source $ZDOTDIR/clipboard.zsh
 
+# compinit must run before the micromamba shell hook, which otherwise runs its own compinit
+# (without our completions dir, so the two keep rewriting .zcompdump); ignore_rc.zsh also
+# needs compdef
+fpath=($ZDOTDIR/completions $fpath)
+autoload -Uz compinit
+# Full check (new completion files + security audit) at most once a day
+stale_dump=($ZDOTDIR/.zcompdump(N.mh+24))
+if (( $#stale_dump )); then compinit; else compinit -C; fi
+unset stale_dump
+
 # We want to call this before sourcing ignore/host specific file in case they want to
 # activate environments
 eval "$(micromamba shell hook --shell zsh)"
@@ -218,11 +228,6 @@ unsetopt CLOBBER            # Do not overwrite existing files with > and >>.
 
 
 # *** COMPLETION ***
-# Add completions dir
-fpath=($ZDOTDIR/completions $fpath)
-autoload -Uz compinit
-compinit
-
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion::complete:*' use-cache on
 zstyle ':completion::complete:*' cache-path "${ZDOTDIR}/.zcompcache"
