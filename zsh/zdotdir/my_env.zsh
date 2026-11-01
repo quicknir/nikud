@@ -105,3 +105,7 @@ maybe_source "$ZDOTDIR/ignore_env.zsh"
 
 # A per host file that optionally gets sourced
 maybe_source $ZDOTDIR/host_$(hostname)_env.zsh
+
+# maybe_source returns failure if it doesnt' source something, but
+# we don't want that to cause zshenv to return failure
+return 0
