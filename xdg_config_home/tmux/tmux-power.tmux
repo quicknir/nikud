@@ -13,21 +13,25 @@ tmux_set() {
 rarrow=''
 larrow=''
 
-sep=white # used between left status and window status, and between windows
+# Note that brightwhite is the background color in solarized light
+bg=brightwhite # used for top status bar background
+sep=white      # used for window status bar background and between windows
 
 # Status options
-tmux_set status-style bg=$sep  # sep needs to match background or the right window looks funny
+tmux_set status-style bg=$bg
 tmux_set status-left-length 150
 tmux_set status-right-length 150
 
-# Left status - just session info
+# Left status - empty (session info moved to right status)
+tmux_set status-left ""
+
+# Right status
 prefix=red
 copy_mode=yellow
 regular=green
 session_color="#{?client_prefix,#[fg=$prefix#,bg=$prefix],}#{?pane_in_mode,#[fg=$copy_mode#,bg=$copy_mode],}"
-tmux_set status-left "#[bg=$regular]$session_color#[fg=brightblack]  #S #[fg=$regular]$session_color#[bg=$sep]$rarrow"
+RS="#[fg=$regular]$session_color#[bg=$bg]$larrow#[bg=$regular]$session_color#[fg=brightblack]  #S "
 
-# Right status
 function add_rseg() {
     RS+="#[fg=$1]$larrow#[fg=brightblack,bg=$1] $2 "
 }
@@ -43,11 +47,10 @@ tmux_set window-status-separator ""
 inactive=blue
 last=cyan
 window_color="#{?window_last_flag,#[fg=$last#,bg=$last],#[fg=$inactive#,bg=$inactive]}"
-# Note that brightwhite is the background color in solarized light
 # #W needs extra quotes as it coulld contain spaces
 window_naming="#I:#($XDG_CONFIG_HOME/tmux/name_window.sh #{pane_pid} #{pane_tty} #{pane_current_path} #{pane_id} '#W')"
 tmux_set window-status-format "$window_color#[fg=$sep]$rarrow#[fg=brightwhite] $window_naming $window_color#[bg=$sep]$rarrow"
-tmux_set window-status-current-format "#[fg=white,bg=brightwhite]$rarrow#[fg=blue,bold] $window_naming #[fg=brightwhite,bg=white,nobold]$rarrow"
+tmux_set window-status-current-format "#[fg=$sep,bg=brightwhite]$rarrow#[fg=blue,bold] $window_naming #[fg=brightwhite,bg=$sep,nobold]$rarrow"
 
 tmux_set pane-border-style "fg=blue,bg=default"
 tmux_set pane-active-border-style "fg=blue,bg=default"
