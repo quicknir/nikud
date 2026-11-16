@@ -1,6 +1,7 @@
 set clipboard+=unnamedplus
-colorscheme NeoSolarized
-set background=light
+set termguicolors
+execute 'colorscheme ' . $NVIM_COLORSCHEME
+let &background = $NVIM_BG
 set number
 set relativenumber
 filetype plugin indent on

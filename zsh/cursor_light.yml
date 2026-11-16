@@ -1,77 +1,68 @@
 colors:
-  # Based on the light mode of `Solarized`
-  # (https://ethanschoonover.com/solarized/)
-  #
-  # The assignment of colors to file types roughly follows `dircolors`
-
-  base03  :  '002b36'
-  base02  :  '073642'
-  base01  :  '586e75'
-  base00  :  '657b83'
-  base0   :  '839496'
-  base1   :  '93a1a1'
-  base2   :  'eee8d5'
-  base3   :  'fdf6e3'
-
-  yellow  :  'b58900'
-  orange  :  'cb4b16'
-  red     :  'dc322f'
-  magenta :  'd33682'
-  violet  :  '6c71c4'
-  blue    :  '268bd2'
-  cyan    :  '2aa198'
-  green   :  '859900'
+  # Cursor-Light color palette
+  bg          : 'FCFCFC'
+  bg_alt      : 'F3F3F3'
+  fg          : '141414'
+  red         : 'B31B3F' # Keywords
+  orange      : 'DB704B' # Functions
+  purple      : '9E94D5' # Strings
+  blue        : '206595' # Types / Constants
+  gray        : '6F6F6F' # Comments
+  magenta     : 'B8448B' # Numbers
+  purple_blue : '6049B3' # Properties
+  teal        : '6F9BA6' # Built-ins
+  green       : '1F8A65' # Macros / Decorators
 
 core:
   normal_text:
     foreground: green
 
   regular_file:
-    foreground: base00
+    foreground: fg
 
   reset_to_normal:
-    foreground: base00
+    foreground: fg
 
   directory:
     foreground: blue
 
   symlink:
-    foreground: yellow
+    foreground: purple
 
   multi_hard_link: {}
 
   fifo:
-    foreground: yellow
-    background: base02
+    foreground: orange
+    background: bg_alt
     font-style: bold
 
   socket:
     foreground: magenta
-    background: base02
+    background: bg_alt
 
   door:
     foreground: magenta
-    background: base02
+    background: bg_alt
     font-style: bold
 
   block_device:
-    foreground: yellow
-    background: base02
+    foreground: orange
+    background: bg_alt
     font-style: bold
 
   character_device:
-    foreground: yellow
-    background: base02
+    foreground: orange
+    background: bg_alt
     font-style: bold
 
   broken_symlink:
     foreground: red
-    background: base02
+    background: bg_alt
     font-style: bold
 
   missing_symlink_target:
     foreground: red
-    background: base02
+    background: bg_alt
     font-style: bold
 
   setuid: {}
@@ -109,38 +100,39 @@ text:
     foreground: green
 
 markup:
-  foreground: base00
+  foreground: fg
 
 programming:
-  foreground: cyan
+  foreground: teal
   source:
-    foreground: cyan
+    foreground: teal
     cxx:
-      foreground: cyan
+      foreground: teal
       font-style: bold
     rust:
-      foreground: cyan
+      foreground: teal
       font-style: bold
   tooling:
-    foreground: cyan
+    foreground: teal
     vcs:
-      foreground: violet
+      foreground: purple_blue
     build:
       foreground: orange
 
 media:
+  foreground: magenta
   image:
     foreground: magenta
 
   audio:
-    foreground: cyan
+    foreground: teal
 
   video:
     foreground: magenta
     font-style: bold
 
   fonts:
-    foreground: violet
+    foreground: purple_blue
 
 office:
   foreground: orange
@@ -153,4 +145,4 @@ executable:
   foreground: magenta
 
 unimportant:
-  foreground: base1
+  foreground: gray

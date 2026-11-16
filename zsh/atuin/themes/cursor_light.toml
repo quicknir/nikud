@@ -1,0 +1,20 @@
+[theme]
+name = "cursor_light"
+parent = "default"
+
+[colors]
+Base = "#141414"
+Title = "#206595"
+Guidance = "#6F9BA6"
+AlertInfo = "#206595"
+AlertWarn = "#DB704B"
+AlertError = "#B31B3F"
+Important = "#6049B3"
+Annotation = "#6049B3"
+Muted = "#6F6F6F"
+SyntaxCommand = "#DB704B"
+SyntaxFlag = "#6049B3"
+SyntaxString = "#9E94D5"
+SyntaxVariable = "#6049B3"
+SyntaxOperator = "#B31B3F"
+SyntaxComment = "#6F6F6F"

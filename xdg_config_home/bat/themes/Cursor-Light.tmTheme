@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Cursor-Light</string>
+  <key>settings</key>
+  <array>
+    <dict>
+      <key>settings</key>
+      <dict>
+        <key>background</key>
+        <string>#FCFCFC</string>
+        <key>foreground</key>
+        <string>#141414</string>
+        <key>caret</key>
+        <string>#141414</string>
+        <key>lineHighlight</key>
+        <string>#F3F3F3</string>
+        <key>selection</key>
+        <string>#F3F3F3</string>
+        <key>gutter</key>
+        <string>#FCFCFC</string>
+        <key>gutterForeground</key>
+        <string>#6F6F6F</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Comments</string>
+      <key>scope</key>
+      <string>comment, punctuation.definition.comment</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#6F6F6F</string>
+        <key>fontStyle</key>
+        <string>italic</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Keywords</string>
+      <key>scope</key>
+      <string>keyword, storage, storage.type, storage.modifier, keyword.operator.word, keyword.operator.new, keyword.operator.expression</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#B31B3F</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Operators</string>
+      <key>scope</key>
+      <string>keyword.operator</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#B31B3F</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Functions</string>
+      <key>scope</key>
+      <string>entity.name.function, meta.function-call, variable.function, support.function.any-method</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#DB704B</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Strings</string>
+      <key>scope</key>
+      <string>string, string.quoted</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#9E94D5</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Types and Constants</string>
+      <key>scope</key>
+      <string>entity.name.type, entity.name.class, entity.name.struct, entity.name.enum, entity.name.trait, entity.other.inherited-class, support.class, constant, constant.language, constant.character, variable.other.constant</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#206595</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Numbers</string>
+      <key>scope</key>
+      <string>constant.numeric</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#B8448B</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Properties and Fields</string>
+      <key>scope</key>
+      <string>variable.other.property, variable.other.member, variable.other.readwrite.member, support.variable.property, meta.property-name, entity.other.attribute-name</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#6049B3</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Built-ins</string>
+      <key>scope</key>
+      <string>support.function, support.type, support.constant, variable.language, constant.character.escape, string.regexp</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#6F9BA6</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Macros and Decorators</string>
+      <key>scope</key>
+      <string>entity.name.function.macro, entity.name.function.preprocessor, meta.preprocessor, meta.annotation, variable.annotation, keyword.control.import, keyword.control.directive, entity.name.tag</string>
+      <key>settings</key>
+      <dict>
+        <key>foreground</key>
+        <string>#1F8A65</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

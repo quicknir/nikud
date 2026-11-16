@@ -1,0 +1,157 @@
+colors:
+  # Based on the light mode of `Solarized`
+  # (https://ethanschoonover.com/solarized/)
+  #
+  # The assignment of colors to file types roughly follows `dircolors`
+
+  base03  :  '002b36'
+  base02  :  '073642'
+  base01  :  '586e75'
+  base00  :  '657b83'
+  base0   :  '839496'
+  base1   :  '93a1a1'
+  base2   :  'eee8d5'
+  base3   :  'fdf6e3'
+
+  yellow  :  'b58900'
+  orange  :  'cb4b16'
+  red     :  'dc322f'
+  magenta :  'd33682'
+  violet  :  '6c71c4'
+  blue    :  '268bd2'
+  cyan    :  '2aa198'
+  green   :  '859900'
+
+core:
+  normal_text:
+    foreground: green
+
+  regular_file:
+    foreground: base00
+
+  reset_to_normal:
+    foreground: base00
+
+  directory:
+    foreground: blue
+
+  symlink:
+    foreground: yellow
+
+  multi_hard_link: {}
+
+  fifo:
+    foreground: yellow
+    background: base02
+    font-style: bold
+
+  socket:
+    foreground: magenta
+    background: base02
+
+  door:
+    foreground: magenta
+    background: base02
+    font-style: bold
+
+  block_device:
+    foreground: yellow
+    background: base02
+    font-style: bold
+
+  character_device:
+    foreground: yellow
+    background: base02
+    font-style: bold
+
+  broken_symlink:
+    foreground: red
+    background: base02
+    font-style: bold
+
+  missing_symlink_target:
+    foreground: red
+    background: base02
+    font-style: bold
+
+  setuid: {}
+
+  setgid: {}
+
+  file_with_capability: {}
+
+  sticky_other_writable: {}
+
+  other_writable: {}
+
+  sticky: {}
+
+  executable_file:
+    foreground: magenta
+
+text:
+  special:
+    foreground: green
+    font-style: bold
+
+  todo:
+    foreground: green
+    font-style: bold
+
+  licenses:
+    foreground: green
+
+  configuration:
+    foreground: green
+    font-style: bold
+
+  other:
+    foreground: green
+
+markup:
+  foreground: base00
+
+programming:
+  foreground: cyan
+  source:
+    foreground: cyan
+    cxx:
+      foreground: cyan
+      font-style: bold
+    rust:
+      foreground: cyan
+      font-style: bold
+  tooling:
+    foreground: cyan
+    vcs:
+      foreground: violet
+    build:
+      foreground: orange
+
+media:
+  foreground: magenta
+  image:
+    foreground: magenta
+
+  audio:
+    foreground: cyan
+
+  video:
+    foreground: magenta
+    font-style: bold
+
+  fonts:
+    foreground: violet
+
+office:
+  foreground: orange
+
+archives:
+  foreground: red
+  font-style: bold
+
+executable:
+  foreground: magenta
+
+unimportant:
+  foreground: base1

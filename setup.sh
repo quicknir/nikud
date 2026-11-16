@@ -25,4 +25,5 @@ else
 fi
 curl -Ls "https://micro.mamba.pm/api/micromamba/${mamba_url}/latest" | tar -xvj -C "$mamba_dir" bin/micromamba
 "${mamba_dir}/bin/micromamba" -r "$mamba_dir" create -f "${mamba_dir}/devtools.yaml" -y -c conda-forge
+"${mamba_dir}/envs/devtools/bin/bat" cache --build --source "${repo_dir}/xdg_config_home/bat" --target "${repo_dir}/xdg_config_home/bat/cache"
 echo Install fonts - Jetbrains Mono Nerd Font from https://www.nerdfonts.com/font-downloads

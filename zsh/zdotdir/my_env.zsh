@@ -17,12 +17,14 @@ export EDITOR=vim
 export VISUAL=vim
 
 export TERM="xterm-256color"
+export COLORTERM="truecolor"
 
 export XDG_CONFIG_HOME=~nikud/xdg_config_home
 
 # "Encouraging" some other tools to use XDG_CONFIG_HOME
 export IPYTHONDIR="${XDG_CONFIG_HOME}/ipython"
 export JUPYTER_CONFIG_DIR="${XDG_CONFIG_HOME}/jupyter"
+export BAT_CACHE_PATH="${XDG_CONFIG_HOME}/bat/cache"
 
 # fzf previews run in a fresh, non-interactive shell, so anything needed by preview code
 # should be defined here
@@ -43,10 +45,7 @@ function __file_entries() {
   fd --color always "$@"
 }
 
-# This is done like this just to avoid needing the dependency on vivid everywhere
-# to change the ls colors theme, use vivid generate solarized-light.yml > ls_colors.txt
-# ~~~THEME
-export LS_COLORS=$(cat ~nikud/zsh/ls_colors.txt)
+source "$ZDOTDIR/theme.zsh"
 
 function __fzf_ls_bat_preview() {
   # This expansion is to force expanding any directory bookmarks, which often show up in the arguments

@@ -156,7 +156,7 @@
   if [[ $POWERLEVEL9K_MULTILINE_FIRST_PROMPT_GAP_CHAR != ' ' ]]; then
     # The color of the filler. You'll probably want to match the color of POWERLEVEL9K_MULTILINE
     # ornaments defined above.
-    typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_GAP_FOREGROUND=244
+    typeset -g POWERLEVEL9K_MULTILINE_FIRST_PROMPT_GAP_FOREGROUND=${THEME[p10k_gap_fg]}
     # Start filler from the edge of the screen if there are no left segments on the first line.
     typeset -g POWERLEVEL9K_EMPTY_LINE_LEFT_PROMPT_FIRST_SEGMENT_END_SYMBOL='%{%}'
     # End filler on the edge of the screen if there are no right segments on the first line.
@@ -184,8 +184,8 @@
 
   #################################[ os_icon: os identifier ]##################################
   # OS identifier color.
-  typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND=232
-  typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND=7
+  typeset -g POWERLEVEL9K_OS_ICON_FOREGROUND=${THEME[p10k_os_icon_fg]}
+  typeset -g POWERLEVEL9K_OS_ICON_BACKGROUND=${THEME[p10k_os_icon_bg]}
   # Custom icon.
   # typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION='⭐'
 
@@ -193,9 +193,9 @@
   # Transparent background.
   typeset -g POWERLEVEL9K_PROMPT_CHAR_BACKGROUND=
   # Green prompt symbol if the last command succeeded.
-  typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND=76
+  typeset -g POWERLEVEL9K_PROMPT_CHAR_OK_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND=${THEME[p10k_prompt_ok_fg]}
   # Red prompt symbol if the last command failed.
-  typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND=196
+  typeset -g POWERLEVEL9K_PROMPT_CHAR_ERROR_{VIINS,VICMD,VIVIS,VIOWR}_FOREGROUND=${THEME[p10k_prompt_err_fg]}
   # Default prompt symbol.
   typeset -g POWERLEVEL9K_PROMPT_CHAR_{OK,ERROR}_VIINS_CONTENT_EXPANSION='❯'
   # Prompt symbol in command vi mode.
@@ -214,19 +214,19 @@
 
   ##################################[ dir: current directory ]##################################
   # Current directory background color.
-  typeset -g POWERLEVEL9K_DIR_BACKGROUND=4
+  typeset -g POWERLEVEL9K_DIR_BACKGROUND=${THEME[p10k_dir_bg]}
   # Default current directory foreground color.
-  typeset -g POWERLEVEL9K_DIR_FOREGROUND=254
+  typeset -g POWERLEVEL9K_DIR_FOREGROUND=${THEME[p10k_dir_fg]}
   # If directory is too long, shorten some of its segments to the shortest possible unique
   # prefix. The shortened directory can be tab-completed to the original.
   typeset -g POWERLEVEL9K_SHORTEN_STRATEGY=truncate_to_unique
   # Replace removed segment suffixes with this symbol.
   typeset -g POWERLEVEL9K_SHORTEN_DELIMITER=
   # Color of the shortened directory segments.
-  typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND=250
+  typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND=${THEME[p10k_dir_shortened_fg]}
   # Color of the anchor directory segments. Anchor segments are never shortened. The first
   # segment is always an anchor.
-  typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND=255
+  typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND=${THEME[p10k_dir_anchor_fg]}
   # Display anchor directory segments in bold.
   typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=true
   # Don't shorten directories that contain any of these files. They are anchors.
@@ -353,11 +353,11 @@
 
   #####################################[ vcs: git status ]######################################
   # Version control system colors.
-  typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND=2
-  typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND=5
-  typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND=2
-  typeset -g POWERLEVEL9K_VCS_CONFLICTED_BACKGROUND=1
-  typeset -g POWERLEVEL9K_VCS_LOADING_BACKGROUND=7
+  typeset -g POWERLEVEL9K_VCS_CLEAN_BACKGROUND=${THEME[p10k_vcs_clean_bg]}
+  typeset -g POWERLEVEL9K_VCS_MODIFIED_BACKGROUND=${THEME[p10k_vcs_modified_bg]}
+  typeset -g POWERLEVEL9K_VCS_UNTRACKED_BACKGROUND=${THEME[p10k_vcs_untracked_bg]}
+  typeset -g POWERLEVEL9K_VCS_CONFLICTED_BACKGROUND=${THEME[p10k_vcs_conflicted_bg]}
+  typeset -g POWERLEVEL9K_VCS_LOADING_BACKGROUND=${THEME[p10k_vcs_loading_bg]}
 
   # Branch icon. Set this parameter to '\uF126 ' for the popular Powerline branch icon.
   typeset -g POWERLEVEL9K_VCS_BRANCH_ICON='\uF126 '
@@ -385,11 +385,11 @@
     fi
 
     # Styling for different parts of Git status.
-    local       meta='%15F' # white foreground
-    local      clean='%15F' # black foreground
-    local   modified='%15F' # black foreground
-    local  untracked='%15F' # black foreground
-    local conflicted='%15F' # red foreground
+    local       meta="%F{${THEME[p10k_vcs_fg]}}"
+    local      clean="%F{${THEME[p10k_vcs_fg]}}"
+    local   modified="%F{${THEME[p10k_vcs_fg]}}"
+    local  untracked="%F{${THEME[p10k_vcs_fg]}}"
+    local conflicted="%F{${THEME[p10k_vcs_fg]}}"
 
     local res
 
@@ -539,8 +539,8 @@
 
   ###################[ command_execution_time: duration of the last command ]###################
   # Execution time color.
-  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND=0
-  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND=3
+  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_FOREGROUND=${THEME[p10k_exec_time_fg]}
+  typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_BACKGROUND=${THEME[p10k_exec_time_bg]}
   # Show duration of the last command if takes at least this many seconds.
   typeset -g POWERLEVEL9K_COMMAND_EXECUTION_TIME_THRESHOLD=3
   # Show this many fractional digits. Zero means round to seconds.
@@ -554,8 +554,8 @@
 
   #######################[ background_jobs: presence of background jobs ]#######################
   # Background jobs color.
-  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_FOREGROUND=6
-  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_BACKGROUND=0
+  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_FOREGROUND=${THEME[p10k_bg_jobs_fg]}
+  typeset -g POWERLEVEL9K_BACKGROUND_JOBS_BACKGROUND=${THEME[p10k_bg_jobs_bg]}
   # Don't show the number of background jobs.
   typeset -g POWERLEVEL9K_BACKGROUND_JOBS_VERBOSE=false
   # Custom icon.
@@ -905,14 +905,14 @@
 
   ##################################[ context: user@hostname ]##################################
   # Context color when running with privileges.
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND=1
-  typeset -g POWERLEVEL9K_CONTEXT_ROOT_BACKGROUND=0
+  typeset -g POWERLEVEL9K_CONTEXT_ROOT_FOREGROUND=${THEME[p10k_context_root_fg]}
+  typeset -g POWERLEVEL9K_CONTEXT_ROOT_BACKGROUND=${THEME[p10k_context_root_bg]}
   # Context color in SSH without privileges.
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND=3
-  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_BACKGROUND=0
+  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_FOREGROUND=${THEME[p10k_context_fg]}
+  typeset -g POWERLEVEL9K_CONTEXT_{REMOTE,REMOTE_SUDO}_BACKGROUND=${THEME[p10k_context_bg]}
   # Default context color (no privileges, no SSH).
-  typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=3
-  typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND=0
+  typeset -g POWERLEVEL9K_CONTEXT_FOREGROUND=${THEME[p10k_context_fg]}
+  typeset -g POWERLEVEL9K_CONTEXT_BACKGROUND=${THEME[p10k_context_bg]}
 
   # Context format when running with privileges: user@hostname.
   typeset -g POWERLEVEL9K_CONTEXT_ROOT_TEMPLATE='%n@%m'
@@ -932,8 +932,8 @@
 
   ###[ virtualenv: python virtual environment (https://docs.python.org/3/library/venv.html) ]###
   # Python virtual environment color.
-  typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND=0
-  typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND=4
+  typeset -g POWERLEVEL9K_VIRTUALENV_FOREGROUND=${THEME[p10k_virtualenv_fg]}
+  typeset -g POWERLEVEL9K_VIRTUALENV_BACKGROUND=${THEME[p10k_virtualenv_bg]}
   # Don't show Python version next to the virtual environment name.
   typeset -g POWERLEVEL9K_VIRTUALENV_SHOW_PYTHON_VERSION=false
   # If set to "false", won't show virtualenv if pyenv is already shown.
@@ -946,8 +946,8 @@
 
   #####################[ anaconda: conda environment (https://conda.io/) ]######################
   # Anaconda environment color.
-  typeset -g POWERLEVEL9K_ANACONDA_FOREGROUND=15
-  typeset -g POWERLEVEL9K_ANACONDA_BACKGROUND=13
+  typeset -g POWERLEVEL9K_ANACONDA_FOREGROUND=${THEME[p10k_anaconda_fg]}
+  typeset -g POWERLEVEL9K_ANACONDA_BACKGROUND=${THEME[p10k_anaconda_bg]}
 
   # Anaconda segment format. The following parameters are available within the expansion.
   #

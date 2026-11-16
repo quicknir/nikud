@@ -6,8 +6,8 @@
 # Use anonymous, immediately-executed function to keep some things local
 function {
   # Use the = style for arguments rather than a space. fzf-tab gets confused otherwise
-  local fzf_colors="--color=16,fg:11,bg:-1,hl:1:regular,hl+:1,bg+:7,fg+:-1:regular:underline"
-  fzf_colors+=" --color=prompt:4,pointer:13,marker:13,spinner:3,info:3"
+  local fzf_colors="--color=16,fg:${THEME[fzf_fg]},bg:${THEME[fzf_bg]},hl:${THEME[fzf_hl]}:regular,hl+:${THEME[fzf_hl_cur]},bg+:${THEME[fzf_bg_cur]},fg+:${THEME[fzf_fg_cur]}:regular:underline"
+  fzf_colors+=" --color=prompt:${THEME[fzf_prompt]},pointer:${THEME[fzf_pointer]},marker:${THEME[fzf_marker]},spinner:${THEME[fzf_spinner]},info:${THEME[fzf_info]}"
 
   # These arguments used both in fzf, and fzf-tab
   # -e is for exact matching within a group
@@ -17,11 +17,17 @@ function {
   # The 40% height is only used outside of tmux, so it's not very important
   export FZF_DEFAULT_OPTS="${fzf_base_args} --ansi --layout default --height 40% --tmux 62%,38% --exit-0"
 
-  # ~~~THEME
-  zstyle ':fzf-tab:*' group-colors \
-    $'\033[34m' $'\033[31m' $'\033[32m' $'\033[35m' $'\033[36m' $'\033[33m' $'\033[95m' $'\033[91m' $'\033[93m'
-  zstyle ':fzf-tab:*' default-color $'\033[93m'
-  zstyle ':fzf-tab:*' single-color $'\033[93m'
+  local -a group_colors=()
+  local c p
+  for c in ${(z)THEME[fzf_tab_groups]}; do
+    p="%F{$c}"
+    group_colors+=(${(%)p})
+  done
+  zstyle ':fzf-tab:*' group-colors $group_colors
+  p="%F{${THEME[fzf_tab_default]}}"
+  zstyle ':fzf-tab:*' default-color ${(%)p}
+  p="%F{${THEME[fzf_tab_single]}}"
+  zstyle ':fzf-tab:*' single-color ${(%)p}
 
   zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
   zstyle ':fzf-tab:*' prefix ''

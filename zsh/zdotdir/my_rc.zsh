@@ -280,14 +280,13 @@ preexec() {
     >$TTY echo -ne '\e[5 q' ;
 } # Use beam shape cursor for each new prompt.
 
-# ~~~THEME
 . "${ZDOTDIR:h}/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
-fast-theme -q "${XDG_CONFIG_HOME}/fsh/fast-syntax-solarized.ini"
+fast-theme -q "${XDG_CONFIG_HOME}/fsh/${THEME[name]}.ini"
 
 . "${ZDOTDIR:h}/zsh-autosuggestions/zsh-autosuggestions.zsh"
 bindkey '^ ' autosuggest-accept
 export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=14"
+export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=${THEME[autosuggest_fg]}"
 export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 export ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 
